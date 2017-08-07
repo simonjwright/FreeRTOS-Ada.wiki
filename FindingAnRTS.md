@@ -29,7 +29,7 @@ The directory containing the RTS should be called `rts-{name}`, for example `rts
 
 If the RTS is named `stm32f429i`, the compiler will treat it as the default RTS (and you need a default RTS) if
 
-* `$lib` contains text files `ada_object_path`, `ada_source_path` containing the locations of the `adalib` and `adainclude` directories of the RTS respectively, and (GCC 5.0) there is a file `adainclude/system.ads`; or
+* `$lib` contains text files `ada_object_path`, `ada_source_path` containing the locations of the `adalib` and `adainclude` directories of the RTS respectively, and there are files `{adainclude}/system.ads` and {adalib}/; or
 * `$lib` contains symbolic links named `adalib` and `adainclude` to the `adalib` and `adainclude` directories of the RTS respectively.
 
 Alternative RTSs are found here if they are in directories named `rts-{name}`, for example `rts-stm32f429i/` corresponds to `--RTS=stm32f429i`.
