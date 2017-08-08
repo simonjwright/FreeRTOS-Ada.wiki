@@ -6,4 +6,5 @@ This wiki contains information which may be useful to developers using the RTSs 
 * [Finalization](Finalization)
 * [Compiler Issues](CompilerIssues)
 * [Working with GNAT GPL](WorkingWithGnatGPL)
+* [High Priority Interrupts](HighPriorityInterrupts)
 
