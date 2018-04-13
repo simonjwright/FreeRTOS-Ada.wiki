@@ -1,6 +1,6 @@
-The GNAT compiler running under gprbuild can find RTSs in various ways. An RTS usually contains an `adainclude/` directory with the source of the RTS and an `adalib/` directory with the corresponding library, linker script and `.ali` files (these defaults can be changed by listing the source directory, or colon-separated directories, in `ada_source_path`, and the object directory in `ada_object_path`).
+The GNAT compiler running under gprbuild can find RTSs in various ways. An RTS contains an `adainclude/` directory with the source of the RTS and an `adalib/` directory with the corresponding library and `.ali` files (these defaults can be changed by listing the source directory, or colon- or newline-separated directories, in `ada_source_path` --newline is best, for Windows compatibility--, and the object directory in `ada_object_path`). Additionally for cross-compilation, expect to find a file `runtime.xml`, used by gprbuild to specify compiler and linker defaults, and a linker script (typically <tt>adalib/<i>rts</i>.ld</tt>).
 
-If not the default, the RTS can be named on the command using a `--RTS=` option. In a GPR, you can do this in package Builder (so it's applied during all phases of the build):
+If not the default, the RTS can be named on the command line using a `--RTS=` option. In a GPR, you can do this in package Builder (so it's applied during all phases of the build):
 
     package Builder is
        for Default_Switches ("ada") use
