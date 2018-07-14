@@ -43,4 +43,4 @@ Note that at the moment the `Line` parameter is always `0` (this may be affected
 
 # What about full exception handling?
 
-I've made several attempts to support exception handling; unfortunately, it's spread throughout the RTS and requires introducing and modifying many packages. I take some heart from the late Robert Dewar's remarks starting [here](https://www.youtube.com/watch?v=0yXwnk8Cr0c) at 16:20 - "exceptions are a huge pain in the neck to implement".
+I've made several attempts to support exception handling; unfortunately, it's spread throughout the RTS and requires introducing and modifying many packages. I take some heart from the late Robert Dewar's remarks starting [here](https://www.youtube.com/watch?v=0yXwnk8Cr0c) at [17:10](https://youtu.be/0yXwnk8Cr0c?t=1030) - "exceptions are a huge pain in the neck to implement".
