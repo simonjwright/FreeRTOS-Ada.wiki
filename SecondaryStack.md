@@ -7,13 +7,23 @@ Desktop GNAT manages the secondary stack in the heap, so that it can be of unbou
     function Secondary_Stack_Size (Stack_Size : Size_Type) return Size_Type
       is ((Stack_Size * 10) / 100);
 
-If you have a function returning a large indefinite type (a long `String`, say, or an indefinite array of large objects), you’ll need to allocate a larger stack for the using task:
+Up to FSF GCC 8/GNAT CE 2018, if you have a function returning a large indefinite type (a long `String`, say, or an indefinite array of large objects), you’ll need to allocate a larger stack for the using task:
 
     task type T
     with
       Storage_Size => 10_000
     is
     end T;
+
+For FSF GCC 8/GNAT CE 2018, you can alternatively specify the size you want:
+
+    task type T
+    with
+      Secondary_Stack_Size => 10_000
+    is
+    end T;
+
+in which case the secondary stack is allocated separately from the task's stack..
 
 Note:
 

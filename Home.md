@@ -1,6 +1,7 @@
 This wiki contains information which may be useful to developers using the RTSs and to other maintainers.
 
 * [Finding an RTS](FindingAnRTS)
+* [Stack Size Control](StackSizeControl)
 * [Secondary Stack](SecondaryStack)
 * [Exception Handling](ExceptionHandling)
 * [Finalization](Finalization)
