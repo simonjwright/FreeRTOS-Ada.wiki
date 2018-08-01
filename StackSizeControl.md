@@ -1,4 +1,4 @@
-There are two kinds of stack in GNAT, with distinct uses.
+There are two kinds of stack in Cortex GNAT RTS, with distinct uses.
 
 * The initial stack
   * used during program boot.
