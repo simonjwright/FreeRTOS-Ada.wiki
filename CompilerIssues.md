@@ -9,39 +9,45 @@ GCC 5.0.0 doesn’t have this error.
 
 A workround (which allowed the package which revealed the problem to be built) was to explicitly state the restriction in the body:
 
-    pragma Restrictions (No_Implicit_Heap_Allocations);
+```ada
+   pragma Restrictions (No_Implicit_Heap_Allocations);
 
-    with Ada.Containers.Bounded_Vectors;
+   with Ada.Containers.Bounded_Vectors;
 
-    package body Containing is
+   package body Containing is
 
-       subtype Index is Natural range 0 .. 19;
-       subtype Line is String (1 .. 20);
+      subtype Index is Natural range 0 .. 19;
+      subtype Line is String (1 .. 20);
 
-       package Line_Vectors
-         is new Ada.Containers.Bounded_Vectors (Index_Type   => Index,
-                                                Element_Type => Line);
+      package Line_Vectors
+        is new Ada.Containers.Bounded_Vectors (Index_Type   => Index,
+                                               Element_Type => Line);
+```
 
 `Attach_Handler` must be in pragma form
 ====
 
 In this code
 
-    protected Button
-    with
-      Interrupt_Priority => System.Interrupt_Priority'First
-    is
-       entry Wait_For_Trigger;
-    private
-       Triggered : Boolean := False;
-       procedure Handler;
-       pragma Attach_Handler (Handler, Ada.Interrupts.Names.EXTI0_IRQ);
-    end Button;
+```ada
+   protected Button
+   with
+     Interrupt_Priority => System.Interrupt_Priority'First
+   is
+      entry Wait_For_Trigger;
+   private
+      Triggered : Boolean := False;
+      procedure Handler;
+      pragma Attach_Handler (Handler, Ada.Interrupts.Names.EXTI0_IRQ);
+   end Button;
+```
 
 you would have liked to attach the handler using the aspect syntax,
 
-       procedure Handler
-       with
-         Attach_Handler => Ada.Interrupts.Names.EXTI0_IRQ;
+```ada
+   procedure Handler
+   with
+     Attach_Handler => Ada.Interrupts.Names.EXTI0_IRQ;
+```
 
 but this doesn’t work in GCC 4.9.1 (it’s OK in GNAT GPL 2014 & GCC 5.0.0).

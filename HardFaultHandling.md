@@ -2,19 +2,23 @@ Hard Faults occur when a program misuses the processor hardware. There's a [usef
 
 The default `HardFault_Handler` supplied in this RTS merely loops indefinitely:
 
-    procedure HardFault_Handler is
-    begin
-       loop
-          null;
-       end loop;
-    end HardFault_Handler;
+```ada
+   procedure HardFault_Handler is
+   begin
+      loop
+         null;
+      end loop;
+   end HardFault_Handler;
+```
 
 There are a few problems with decoding a hard fault in the debugger with this handler: first, it may not be obvious that your program is actually looping in the handler, so you'll have to interrupt it (C-c); second, the stack pointer may not be the one that was in use when the fault occurred; third, the processor stores a subset of the registers on the stack; and fourth, the fault registers are packed, and therefore tedious to decode.
 
 For these reasons, an optional `HardFault_Handler` is provided. Include it in your program by
 
-    with Hardfault_Handling;
-    pragma Unreferenced (Hardfault_Handling);
+```ada
+   with Hardfault_Handling;
+   pragma Unreferenced (Hardfault_Handling);
+```
 
 With this handler, if a hard fault occurs and you're running under the debugger, you'll see something like
 
