@@ -31,7 +31,7 @@ For FSF GCC 8/GNAT CE 2018, you can alternatively specify the size you want:
    end T;
 ```
 
-in which case the secondary stack is allocated separately from the task's stack..
+in which case the secondary stack is allocated separately from the task's stack.
 
 Note:
 
