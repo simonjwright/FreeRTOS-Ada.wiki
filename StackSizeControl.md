@@ -55,3 +55,5 @@ For the curious, the way this works can be seen in `System.Parameters` (`s-param
       then 1024
       else Default_Storage_Size);
 ```
+
+See [here](MeasuringStackUsage) for how you can measure the free stack for your program's tasks.
