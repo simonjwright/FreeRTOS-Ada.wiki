@@ -38,6 +38,17 @@ For ordinary tasks,
      Convention => Ada,
      External_Name => "_default_storage_size";
 ```
+
+You can also control the minimum task stack size:
+
+```ada
+   Minimum_Storage_Size : constant Natural := 768
+   with
+     Export,
+     Convention => Ada,
+     External_Name => "_minimum_storage_size";
+```
+
 For the curious, the way this works can be seen in `System.Parameters` (`s-parame.adb`),
 
 ```ada
