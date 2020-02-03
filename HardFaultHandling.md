@@ -13,7 +13,7 @@ The default `HardFault_Handler` supplied in this RTS merely loops indefinitely:
 
 There are a few problems with decoding a hard fault in the debugger with this handler: first, it may not be obvious that your program is actually looping in the handler, so you'll have to interrupt it (C-c); second, the stack pointer may not be the one that was in use when the fault occurred; third, the processor stores a subset of the registers on the stack; and fourth, the fault registers are packed, and therefore tedious to decode.
 
-For these reasons, an optional `HardFault_Handler` is provided. Include it in your program by
+For these reasons, an optional `HardFault_Handler` is provided (**only for M3/M4; not for M0/M0+**). Include it in your program by
 
 ```ada
    with Hardfault_Handling;
