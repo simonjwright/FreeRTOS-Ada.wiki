@@ -10,3 +10,4 @@ This wiki contains information which may be useful to developers using the RTSs 
 * [Working with GNAT GPL](WorkingWithGnatGPL)
 * [High Priority Interrupts](HighPriorityInterrupts)
 * [Hard Fault Handling](HardFaultHandling)
+* [Which task just exited?](WhichTaskJustExited)
