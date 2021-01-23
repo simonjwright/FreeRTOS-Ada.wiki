@@ -19,7 +19,7 @@ For the initial stack (also used for interrupt programs),
      External_Name => "_default_initial_stack";
 ```
 
-For the environment task,
+For the environment task, the stack size
 
 ```ada
    Environment_Task_Storage_Size : constant Natural := 1536
@@ -27,6 +27,16 @@ For the environment task,
      Export,
      Convention => Ada,
      External_Name => "_environment_task_storage_size";
+```
+
+and the secondary stack size (the default here is actually the standard default, 10% of the environment task's stack)
+
+``` ada
+   Environment_Task_Secondary_Stack_Size : constant Natural := 1024
+   with
+     Export,
+     Convention => Ada,
+     External_Name => "_environment_task_secondary_stack_size";
 ```
 
 For ordinary tasks,
