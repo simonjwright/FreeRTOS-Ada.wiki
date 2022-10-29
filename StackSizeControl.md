@@ -32,7 +32,7 @@ For the environment task, the stack size
 and the secondary stack size (the default here is actually the standard default, 10% of the environment task's stack)
 
 ``` ada
-   Environment_Task_Secondary_Stack_Size : constant Natural := 1024
+   Environment_Task_Secondary_Stack_Size : constant Natural := 153
    with
      Export,
      Convention => Ada,
